@@ -11,7 +11,8 @@ class PublisherNodeClass(Node):
     def __init__(self):
         super().__init__('publisher_node')
         
-        self.cameraDeviceNumber=0
+        self.declare_parameter('camera_device_number', 0)
+        self.cameraDeviceNumber = self.get_parameter('camera_device_number').get_parameter_value().integer_value
         self.camera = cv2.VideoCapture(self.cameraDeviceNumber)
         self.bridgeObject = CvBridge()
         self.topicNameFrames='topic_camera_image'
